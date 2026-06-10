@@ -1,0 +1,71 @@
+{#
+  book_slot.html
+  --------------
+  ROUTE: GET  /book-slot -> show booking form (login required)
+  ROUTE: POST /book-slot -> save booking in Supabase -> redirect /my-bookings
+#}
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h3 class="mb-2">Book Home Measurement</h3>
+                <p class="text-muted">Our tailor will visit your address at the chosen time.</p>
+
+                <!-- GET form: changing date reloads this page with updated booked slots -->
+                <form method="GET" action="{{ url_for('book_slot') }}" class="row g-2 align-items-end mb-3">
+                    <div class="col-md-8">
+                        <label class="form-label">Pick date to see open slots</label>
+                        <select name="slot_date" class="form-select">
+                            {% for d in available_dates %}
+                            <option value="{{ d.isoformat() }}" {% if d.isoformat() == default_date %}selected{% endif %}>
+                                {{ d.strftime('%a, %d %b %Y') }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <button type="submit" class="btn btn-outline-primary w-100">Update Slots</button>
+                    </div>
+                </form>
+
+                <form method="POST" action="{{ url_for('book_slot') }}">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Booking Date</label>
+                            <input type="date" name="slot_date" class="form-control" value="{{ default_date }}" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Time Slot</label>
+                            <select name="slot_time" class="form-select" required>
+                                {% for slot in time_slots %}
+                                <option value="{{ slot }}" {% if slot in booked_slots %}disabled{% endif %}>
+                                    {{ slot }}{% if slot in booked_slots %} (Booked){% endif %}
+                                </option>
+                                {% endfor %}
+                            </select>
+                            <small class="text-muted">Use "Update Slots" above after changing the booking date.</small>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">Home Address</label>
+                            <textarea name="address" class="form-control" rows="3" placeholder="House no, street, area, city, pincode" required></textarea>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" name="phone" class="form-control" placeholder="10-digit mobile" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary mt-4">Confirm Booking</button>
+                    <a href="{{ url_for('my_bookings') }}" class="btn btn-outline-secondary mt-4">View My Bookings</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{#
+  subcategory.html
+  ----------------
+  ROUTE: GET /category/<category>/<sub_category>
+  Example URL: /category/Shirt/Linen Shirt
+  Rendered by: subcategory_page() in app.py
+#}
+{% extends "base.html" %}
+
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ url_for('home') }}">Home</a></li>
+        <li class="breadcrumb-item"><a href="{{ url_for('category_page', category=category) }}">{{ category }}s</a></li>
+        <li class="breadcrumb-item active">{{ sub_category }}</li>
+    </ol>
+</nav>
+
+<h2 class="mb-3">{{ sub_category }}</h2>
+
+{% include 'partials/product_grid.html' %}
+{% endblock %}

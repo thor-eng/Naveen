@@ -1,0 +1,36 @@
+{#
+  category.html
+  -------------
+  ROUTE: GET /category/<category>
+  Example URL: /category/Shirt
+  Rendered by: category_page() in app.py
+  Next pages:
+    - Sub-category chip -> /category/<cat>/<sub> (subcategory.html)
+    - Product cards stay on this page (filtered list)
+#}
+{% extends "base.html" %}
+
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ url_for('home') }}">Home</a></li>
+        <li class="breadcrumb-item active">{{ category }}s</li>
+    </ol>
+</nav>
+
+<h2 class="mb-3">Men's {{ category }}s</h2>
+
+<!-- Sub-category filter links -> subcategory_page route -->
+{% if sub_categories %}
+<div class="d-flex flex-wrap gap-2 mb-4">
+    <a href="{{ url_for('category_page', category=category) }}" class="btn btn-dark btn-sm">All {{ category }}s</a>
+    {% for sub in sub_categories %}
+    <a href="{{ url_for('subcategory_page', category=category, sub_category=sub) }}" class="btn btn-outline-secondary btn-sm">
+        {{ sub }}
+    </a>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% include 'partials/product_grid.html' %}
+{% endblock %}

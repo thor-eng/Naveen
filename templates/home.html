@@ -1,0 +1,29 @@
+{#
+  home.html
+  ---------
+  ROUTE: GET /
+  Rendered by: home() in app.py
+  Next pages:
+    - Click "Shirts/Pants/Kurtas" -> /category/<category> (category.html)
+    - Navbar links -> other routes in base.html
+#}
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero-banner mb-4 p-4 rounded">
+    <h1 class="mb-2">Men's Clothing Collection</h1>
+    <p class="mb-0 text-muted">New stock every 15 days. Browse shirts, pants, and kurtas.</p>
+</section>
+
+<!-- Category filter buttons: each link goes to category_page route -->
+<div class="d-flex flex-wrap gap-2 mb-4">
+    <a href="{{ url_for('home') }}" class="btn btn-dark btn-sm">All</a>
+    {% for cat in categories %}
+    <a href="{{ url_for('category_page', category=cat) }}" class="btn btn-outline-dark btn-sm">
+        {{ cat }}s
+    </a>
+    {% endfor %}
+</div>
+
+{% include 'partials/product_grid.html' %}
+{% endblock %}

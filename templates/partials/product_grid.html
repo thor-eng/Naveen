@@ -1,0 +1,39 @@
+{#
+  product_grid.html (partial - included by home, category, subcategory pages)
+  Shows Amazon-style Bootstrap product cards
+#}
+{% if products %}
+<div class="row g-3">
+    {% for product in products %}
+    <div class="col-6 col-md-4 col-lg-3">
+        <div class="card product-card h-100 shadow-sm">
+            <img src="{{ url_for('static', filename=product.image_path) }}"
+                 class="card-img-top product-img"
+                 alt="{{ product.name }}">
+            <div class="card-body">
+                <h6 class="card-title">{{ product.name }}</h6>
+                <p class="card-text small mb-1">
+                    <span class="badge bg-secondary">{{ product.category }}</span>
+                </p>
+                <p class="card-text small text-muted">{{ product.sub_category }}</p>
+                {% if product.price %}
+                <p class="fw-bold text-success mb-0">₹{{ product.price }}</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-info">No products in this section yet. New stock coming soon.</div>
+{% endif %}
+
+<!-- CTA: booking requires login first -->
+<div class="mt-4 p-3 border rounded bg-light">
+    <p class="mb-2">Like something? Book a home measurement visit.</p>
+    {% if session.get('user_id') %}
+    <a href="{{ url_for('book_slot') }}" class="btn btn-primary btn-sm">Book Measurement Slot</a>
+    {% else %}
+    <a href="{{ url_for('login', next='book') }}" class="btn btn-primary btn-sm">Login to Book Slot</a>
+    {% endif %}
+</div>

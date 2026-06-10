@@ -1,0 +1,41 @@
+{#
+  my_bookings.html
+  ----------------
+  ROUTE: GET /my-bookings -> shows logged-in user's bookings (login required)
+#}
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="mb-3">My Measurement Bookings</h2>
+
+{% if bookings %}
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Address</th>
+                <th>Phone</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for b in bookings %}
+            <tr>
+                <td>{{ b.slot_date }}</td>
+                <td>{{ b.slot_time }}</td>
+                <td>{{ b.address }}</td>
+                <td>{{ b.phone }}</td>
+                <td><span class="badge bg-info text-dark">{{ b.status }}</span></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="alert alert-info">You have no bookings yet.</div>
+{% endif %}
+
+<a href="{{ url_for('book_slot') }}" class="btn btn-primary">Book New Slot</a>
+{% endblock %}

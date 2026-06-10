@@ -1,0 +1,46 @@
+{#
+  admin_bookings.html
+  -------------------
+  ROUTE: GET /admin/bookings -> all customer measurement bookings (admin password required)
+#}
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>All Home Measurement Bookings</h2>
+    <a href="{{ url_for('admin_panel') }}" class="btn btn-outline-dark btn-sm">Back to Admin Upload</a>
+</div>
+
+{% if bookings %}
+<div class="table-responsive">
+    <table class="table table-bordered table-hover align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Customer Email</th>
+                <th>Phone</th>
+                <th>Address</th>
+                <th>Status</th>
+                <th>Booked On</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for b in bookings %}
+            <tr>
+                <td>{{ b.slot_date }}</td>
+                <td>{{ b.slot_time }}</td>
+                <td>{{ b.user_email or '—' }}</td>
+                <td>{{ b.phone }}</td>
+                <td>{{ b.address }}</td>
+                <td><span class="badge bg-secondary">{{ b.status }}</span></td>
+                <td>{{ b.created_at[:16] if b.created_at else '—' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="alert alert-info">No bookings yet.</div>
+{% endif %}
+{% endblock %}
